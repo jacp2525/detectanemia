@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DetectAnemia - Evaluación y Prevención</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        // Redirigir al login si no está autenticado
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (!currentUser) {
+            window.location.href = 'login.html';
+        } else {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1><i class="fas fa-heartbeat"></i> DetectAnemia</h1>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Inicio</a></li>
+                <li><a href="#evaluacion" class="nav-link">Evaluación</a></li>
+                <li><a href="#guia-padres" class="nav-link">Guía Padres</a></li>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Sección Inicio -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h2>Detección Temprana de Anemia</h2>
+                    <p>Evalúa el riesgo de anemia y recibe recomendaciones personalizadas para una mejor salud.</p>
+                    <button class="btn-primary" onclick="showSection('evaluacion')">
+                        <i class="fas fa-clipboard-check"></i> Comenzar Evaluación
+                    </button>
+                </div>
+                <div class="info-cards">
+                    <div class="card">
+                        <i class="fas fa-search"></i>
+                        <h3>Detección</h3>
+                        <p>Identifica síntomas y factores de riesgo</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Recomendaciones</h3>
+                        <p>Consejos personalizados según tu perfil</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Seguimiento</h3>
+                        <p>Monitorea tu progreso y estadísticas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Evaluación -->
+        <section id="evaluacion" class="section">
+            <div class="container">
+                <h2><i class="fas fa-clipboard-check"></i> Evaluación de Anemia</h2>
+                <form id="anemiaForm" class="evaluation-form">
+                    <!-- Datos Personales -->
+                    <div class="form-section">
+                        <h3>Datos Personales</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre:</label>
+                                <input type="text" name="nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Edad:</label>
+                                <input type="number" name="edad" min="0" max="120" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Sexo:</label>
+                                <select name="sexo" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="masculino">Masculino</option>
+                                    <option value="femenino">Femenino</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Peso (kg):</label>
+                                <input type="number" name="peso" step="0.1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Síntomas -->
+                    <div class="form-section">
+                        <h3>Síntomas Actuales</h3>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="sintomas" value="fatiga"> Fatiga o cansancio extremo</label>
+                            <label><input type="checkbox" name="sintomas" value="palidez"> Palidez en piel, uñas o párpados</label>
+                            <label><input type="checkbox" name="sintomas" value="mareos"> Mareos o desmayos</label>
+                            <label><input type="checkbox" name="sintomas" value="frio"> Sensación de frío en manos y pies</label>
+                            <label><input type="checkbox" name="sintomas" value="respiracion"> Dificultad para respirar</label>
+                            <label><input type="checkbox" name="sintomas" value="palpitaciones"> Palpitaciones cardíacas</label>
+                            <label><input type="checkbox" name="sintomas" value="cabello"> Cabello quebradizo o pérdida de cabello</label>
+                            <label><input type="checkbox" name="sintomas" value="concentracion"> Dificultad para concentrarse</label>
+                        </div>
+                    </div>
+
+                    <!-- Alimentación -->
+                    <div class="form-section">
+                        <h3>Hábitos Alimentarios</h3>
+                        <div class="form-group">
+                            <label>¿Con qué frecuencia consumes carne roja?</label>
+                            <select name="carneRoja" required>
+                                <option value="">Seleccionar</option>
+                                <option value="diario">Diariamente</option>
+                                <option value="semanal">2-3 veces por semana</option>
+                                <option value="ocasional">Ocasionalmente</option>
+                                <option value="nunca">Nunca</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>¿Consumes vegetales de hoja verde?</label>
+                            <select name="vegetales" required>
+                                <option value="">Seleccionar</option>
+                                <option value="diario">Diariamente</option>
+                                <option value="frecuente">Frecuentemente</option>
+                                <option value="ocasional">Ocasionalmente</option>
+                                <option value="raro">Rara vez</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>¿Sigues alguna dieta especial?</label>
+                            <select name="dieta">
+                                <option value="ninguna">Ninguna</option>
+                                <option value="vegetariana">Vegetariana</option>
+                                <option value="vegana">Vegana</option>
+                                <option value="otra">Otra</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Historial Médico -->
+                    <div class="form-section">
+                        <h3>Historial Médico</h3>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="historial" value="anemia-familiar"> Antecedentes familiares de anemia</label>
+                            <label><input type="checkbox" name="historial" value="menstruacion-abundante"> Menstruación abundante (mujeres)</label>
+                            <label><input type="checkbox" name="historial" value="embarazo"> Embarazo actual o reciente</label>
+                            <label><input type="checkbox" name="historial" value="cirugia"> Cirugía reciente</label>
+                            <label><input type="checkbox" name="historial" value="medicamentos"> Medicamentos que afectan absorción de hierro</label>
+                        </div>
+                    </div>
+
+                    <!-- Análisis de Laboratorio -->
+                    <div class="form-section">
+                        <h3>Análisis de Laboratorio (Opcional)</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Hemoglobina (g/dL):</label>
+                                <input type="number" name="hemoglobina" step="0.1" min="0" max="20">
+                            </div>
+                            <div class="form-group">
+                                <label>Hematocrito (%):</label>
+                                <input type="number" name="hematocrito" step="0.1" min="0" max="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-chart-pie"></i> Evaluar Riesgo
+                    </button>
+                </form>
+
+                <!-- Resultados -->
+                <div id="resultados" class="results-container" style="display: none;">
+                    <div class="result-card">
+                        <div id="diagnostico" class="diagnosis"></div>
+                        <div id="recomendaciones" class="recommendations"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Guía para Padres -->
+        <section id="guia-padres" class="section">
+            <div class="container">
+                <h2><i class="fas fa-users"></i> Guía para Padres</h2>
+                <div class="guide-content">
+                    <div class="guide-section">
+                        <h3><i class="fas fa-eye"></i> Señales de Alerta</h3>
+                        <ul>
+                            <li>Palidez notable en la piel, labios o párpados internos</li>
+                            <li>Fatiga excesiva o falta de energía para jugar</li>
+                            <li>Irritabilidad o cambios de humor frecuentes</li>
+                            <li>Dificultad para concentrarse en la escuela</li>
+                            <li>Crecimiento más lento de lo normal</li>
+                            <li>Infecciones frecuentes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="guide-section">
+                        <h3><i class="fas fa-utensils"></i> Alimentación Preventiva</h3>
+                        <div class="food-categories">
+                            <div class="food-category">
+                                <h4>Alimentos Ricos en Hierro</h4>
+                                <ul>
+                                    <li>Carnes rojas magras</li>
+                                    <li>Pollo y pescado</li>
+                                    <li>Legumbres (lentejas, garbanzos)</li>
+                                    <li>Cereales fortificados</li>
+                                    <li>Espinacas y vegetales de hoja verde</li>
+                                </ul>
+                            </div>
+                            <div class="food-category">
+                                <h4>Potenciadores de Absorción</h4>
+                                <ul>
+                                    <li>Vitamina C (cítricos, fresas, tomates)</li>
+                                    <li>Combinar hierro vegetal con carne</li>
+                                    <li>Cocinar en ollas de hierro</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-section">
+                        <h3><i class="fas fa-calendar-check"></i> Controles Regulares</h3>
+                        <div class="checkup-schedule">
+                            <div class="age-group">
+                                <h4>0-2 años</h4>
+                                <p>Control cada 3-6 meses</p>
+                            </div>
+                            <div class="age-group">
+                                <h4>2-12 años</h4>
+                                <p>Control anual</p>
+                            </div>
+                            <div class="age-group">
+                                <h4>Adolescentes</h4>
+                                <p>Control cada 6 meses</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-section emergency">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Cuándo Consultar Inmediatamente</h3>
+                        <ul>
+                            <li>Dificultad severa para respirar</li>
+                            <li>Desmayos frecuentes</li>
+                            <li>Palpitaciones cardíacas irregulares</li>
+                            <li>Palidez extrema</li>
+                            <li>Sangrado que no se detiene</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Dashboard -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <h2><i class="fas fa-chart-line"></i> Dashboard de Estadísticas</h2>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="totalEvaluaciones">0</h3>
+                            <p>Evaluaciones Realizadas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon risk-high"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="stat-info">
+                            <h3 id="riesgoAlto">0</h3>
+                            <p>Riesgo Alto</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon risk-medium"><i class="fas fa-exclamation"></i></div>
+                        <div class="stat-info">
+                            <h3 id="riesgoMedio">0</h3>
+                            <p>Riesgo Medio</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon risk-low"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3 id="riesgoBajo">0</h3>
+                            <p>Riesgo Bajo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Distribución por Edad</h3>
+                        <canvas id="edadChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Síntomas Más Comunes</h3>
+                        <canvas id="sintomasChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recent-evaluations">
+                    <h3>Evaluaciones Recientes</h3>
+                    <div class="table-container">
+                        <table id="evaluacionesTable">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Nombre</th>
+                                    <th>Edad</th>
+                                    <th>Riesgo</th>
+                                    <th>Síntomas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="evaluacionesBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

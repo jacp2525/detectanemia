@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DetectAnemia - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1><i class="fas fa-heartbeat"></i> DetectAnemia</h1>
+            <div class="nav-right">
+                <a href="documentacion-cientifica.html" target="_blank" class="btn-logout" style="margin-right: 1rem; text-decoration: none;">
+                    <i class="fas fa-microscope"></i> Modelo Científico
+                </a>
+                <span class="user-info">
+                    <i class="fas fa-user"></i> 
+                    <span id="userName"></span> 
+                    (<span id="userRole"></span>)
+                </span>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="showSection('home')" class="menu-item active">
+                    <i class="fas fa-home"></i> Inicio
+                </a></li>
+                <li><a href="#" onclick="showSection('evaluacion')" class="menu-item">
+                    <i class="fas fa-clipboard-check"></i> Nueva Evaluación
+                </a></li>
+                <li><a href="#" onclick="showSection('pacientes')" class="menu-item">
+                    <i class="fas fa-users"></i> Mis Pacientes/Hijos
+                </a></li>
+                <li><a href="#" onclick="showSection('historial')" class="menu-item">
+                    <i class="fas fa-history"></i> Historial
+                </a></li>
+                <li id="adminMenu" style="display: none;">
+                    <a href="#" onclick="showSection('usuarios')" class="menu-item">
+                        <i class="fas fa-user-cog"></i> Gestión Usuarios
+                    </a>
+                </li>
+                <li id="adminMenu2" style="display: none;">
+                    <a href="#" onclick="showSection('asignaciones')" class="menu-item">
+                        <i class="fas fa-link"></i> Asignaciones
+                    </a>
+                </li>
+                <li><a href="#" onclick="showSection('estadisticas')" class="menu-item">
+                    <i class="fas fa-chart-bar"></i> Estadísticas
+                </a></li>
+                <li><a href="documentacion-cientifica.html" target="_blank" class="menu-item">
+                    <i class="fas fa-microscope"></i> Documentación Científica
+                </a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Sección Inicio -->
+            <section id="home" class="section active">
+                <div class="welcome-card">
+                    <h2>Bienvenido al Sistema DetectAnemia</h2>
+                    <p id="welcomeMessage"></p>
+                    <div class="quick-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span id="totalEvaluacionesUser">0</span>
+                            <label>Evaluaciones</label>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <span id="totalPacientes">0</span>
+                            <label>Pacientes/Hijos</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Nueva Evaluación -->
+            <section id="evaluacion" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clipboard-check"></i> Nueva Evaluación</h2>
+                </div>
+                
+                <form id="pacienteForm" class="patient-form">
+                    <div class="form-section">
+                        <h3>Datos del Paciente</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre del Paciente:</label>
+                                <input type="text" name="nombrePaciente" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Relación:</label>
+                                <select name="relacion" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="hijo">Hijo/a</option>
+                                    <option value="paciente">Paciente</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Edad:</label>
+                                <input type="number" name="edad" min="0" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Sexo:</label>
+                                <select name="sexo" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="masculino">Masculino</option>
+                                    <option value="femenino">Femenino</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resto del formulario de evaluación (copiado del original) -->
+                    <div class="form-section">
+                        <h3>Síntomas Actuales</h3>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="sintomas" value="fatiga"> Fatiga o cansancio extremo</label>
+                            <label><input type="checkbox" name="sintomas" value="palidez"> Palidez en piel, uñas o párpados</label>
+                            <label><input type="checkbox" name="sintomas" value="mareos"> Mareos o desmayos</label>
+                            <label><input type="checkbox" name="sintomas" value="frio"> Sensación de frío en manos y pies</label>
+                            <label><input type="checkbox" name="sintomas" value="respiracion"> Dificultad para respirar</label>
+                            <label><input type="checkbox" name="sintomas" value="palpitaciones"> Palpitaciones cardíacas</label>
+                            <label><input type="checkbox" name="sintomas" value="cabello"> Cabello quebradizo</label>
+                            <label><input type="checkbox" name="sintomas" value="concentracion"> Dificultad para concentrarse</label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Hábitos Alimentarios</h3>
+                        <div class="form-group">
+                            <label>Frecuencia consumo carne roja:</label>
+                            <select name="carneRoja" required>
+                                <option value="">Seleccionar</option>
+                                <option value="diario">Diariamente</option>
+                                <option value="semanal">2-3 veces por semana</option>
+                                <option value="ocasional">Ocasionalmente</option>
+                                <option value="nunca">Nunca</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Consumo vegetales de hoja verde:</label>
+                            <select name="vegetales" required>
+                                <option value="">Seleccionar</option>
+                                <option value="diario">Diariamente</option>
+                                <option value="frecuente">Frecuentemente</option>
+                                <option value="ocasional">Ocasionalmente</option>
+                                <option value="raro">Rara vez</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Análisis de Laboratorio (Opcional)</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Hemoglobina (g/dL):</label>
+                                <input type="number" name="hemoglobina" step="0.1" min="0" max="20">
+                            </div>
+                            <div class="form-group">
+                                <label>Hematocrito (%):</label>
+                                <input type="number" name="hematocrito" step="0.1" min="0" max="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i> Guardar Evaluación
+                    </button>
+                </form>
+
+                <div id="resultadosEvaluacion" class="results-container" style="display: none;">
+                    <div class="result-card">
+                        <div id="diagnosticoResult" class="diagnosis"></div>
+                        <div id="recomendacionesResult" class="recommendations"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Pacientes -->
+            <section id="pacientes" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> <span id="pacientesTitle">Mis Pacientes</span></h2>
+                </div>
+                <div id="pacientesList" class="patients-grid"></div>
+            </section>
+
+            <!-- Sección Historial -->
+            <section id="historial" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Historial de Evaluaciones</h2>
+                    <div class="filters">
+                        <select id="filtroRiesgo">
+                            <option value="">Todos los riesgos</option>
+                            <option value="alto">Riesgo Alto</option>
+                            <option value="medio">Riesgo Medio</option>
+                            <option value="bajo">Riesgo Bajo</option>
+                        </select>
+                        <input type="date" id="filtroFecha">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="historialTable">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Paciente</th>
+                                <th>Edad</th>
+                                <th>Riesgo</th>
+                                <th>Síntomas</th>
+                                <th>Evaluado por</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historialBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sección Usuarios (Solo Admin) -->
+            <section id="usuarios" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-cog"></i> Gestión de Usuarios</h2>
+                </div>
+                <div class="users-container">
+                    <div class="users-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-user-md"></i>
+                            <span id="totalMedicos">0</span>
+                            <label>Médicos</label>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <span id="totalPadres">0</span>
+                            <label>Padres</label>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="usuariosTable">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Email</th>
+                                    <th>Rol</th>
+                                    <th>Fecha Registro</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usuariosBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Asignaciones (Solo Admin) -->
+            <section id="asignaciones" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-link"></i> Asignaciones de Usuarios</h2>
+                </div>
+                <div class="assignments-container">
+                    <form id="assignmentForm" class="assignment-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Médico Supervisor:</label>
+                                <select id="medicoSelect" required>
+                                    <option value="">Seleccionar médico</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Padres a asignar:</label>
+                                <div id="padresCheckboxes" class="checkbox-group"></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-link"></i> Asignar
+                        </button>
+                    </form>
+                    <div id="currentAssignments" class="assignments-list"></div>
+                </div>
+            </section>
+
+            <!-- Sección Estadísticas -->
+            <section id="estadisticas" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Estadísticas</h2>
+                </div>
+                <div class="stats-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span id="totalEvaluaciones">0</span>
+                            <label>Total Evaluaciones</label>
+                        </div>
+                        <div class="stat-card risk-high">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span id="riesgoAlto">0</span>
+                            <label>Riesgo Alto</label>
+                        </div>
+                        <div class="stat-card risk-medium">
+                            <i class="fas fa-exclamation"></i>
+                            <span id="riesgoMedio">0</span>
+                            <label>Riesgo Medio</label>
+                        </div>
+                        <div class="stat-card risk-low">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="riesgoBajo">0</span>
+                            <label>Riesgo Bajo</label>
+                        </div>
+                    </div>
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <h3>Distribución por Edad</h3>
+                            <canvas id="edadChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Síntomas Más Comunes</h3>
+                            <canvas id="sintomasChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="auth.js"></script>
+    <script src="anemia-model.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

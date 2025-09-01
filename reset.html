@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Sistema</title>
+</head>
+<body>
+    <h1>Resetear Sistema</h1>
+    <p>Esta página limpia todos los datos del localStorage.</p>
+    <button onclick="resetSystem()">Resetear Sistema</button>
+    <p id="message"></p>
+
+    <script>
+        function resetSystem() {
+            localStorage.clear();
+            document.getElementById('message').innerHTML = 'Sistema reseteado. <a href="login.html">Ir al Login</a>';
+        }
+    </script>
+</body>
+</html>
